@@ -28,6 +28,8 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Make photo paths relative
+        run: sed -i 's#/photos/#./photos/#g' src/App.tsx
       - name: Build static site
         run: npx vite build --base=./
       - name: Configure Pages
